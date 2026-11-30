@@ -293,7 +293,7 @@ export default function App() {
 
   // Clear all log entries
   const handleClearAllSessions = () => {
-    if (confirm('Are you strictly sure you want to clear your entire exposure logs database? This cannot be undone.')) {
+    if (confirm('Are you sure you want to clear ALL your exposure logs? This cannot be undone.')) {
       clearAll();
     }
   };
@@ -776,21 +776,11 @@ export default function App() {
         {activeTab === 'log' && (
           <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
             {/* Sync status: where these logs live */}
-            {isConfigured && (
-              user ? (
-                <div className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/50 text-emerald-800 dark:text-emerald-300">
-                  <Cloud className="w-4 h-4 shrink-0" />
-                  <span>
-                    {syncState === 'syncing' ? 'Syncing…' : 'Synced to your Google account'}
-                    {user.email ? <span className="font-medium"> · {user.email}</span> : null}
-                  </span>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                  <CloudOff className="w-4 h-4 shrink-0" />
-                  <span>Saved on this device — sign in to sync your logs across devices.</span>
-                </div>
-              )
+            {isConfigured && !user && (
+              <div className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <CloudOff className="w-4 h-4 shrink-0" />
+                <span>Saved on this device — sign in to sync your logs across devices.</span>
+              </div>
             )}
             <SessionLog
               sessions={sessions}
@@ -798,6 +788,15 @@ export default function App() {
               onClearAll={handleClearAllSessions}
               onUpdateSession={updateSession}
             />
+            {isConfigured && user && (
+              <div className="flex items-center gap-1.5 text-xs italic text-slate-800 dark:text-slate-800">
+                <Cloud className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {syncState === 'syncing' ? 'Syncing…' : 'Synced to your Google account'}
+                  {user.email ? <> · {user.email}</> : null}
+                </span>
+              </div>
+            )}
           </div>
         )}
 

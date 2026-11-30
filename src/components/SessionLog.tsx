@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { BurnLevel, SessionEdit, TanningSession } from '../types';
-import { parseLocalDate } from '../utils/uvCalculator';
+import { getLocalDateISO, parseLocalDate } from '../utils/uvCalculator';
 import { getBurnLevelMeta, toBurnLevel } from '../utils/burnLevel';
+import { downloadSessionsCsv } from '../utils/exportCsv';
 import { BurnLevelSlider } from './BurnLevelSlider';
-import { Trash2, Calendar, MapPin, Clock, Zap, Flame, Pencil, Check, X } from 'lucide-react';
+import { Trash2, Calendar, MapPin, Clock, Zap, Flame, Pencil, Check, X, Download } from 'lucide-react';
 
 interface SessionCardProps {
   sess: TanningSession;
@@ -229,18 +230,46 @@ export const SessionLog: React.FC<SessionLogProps> = ({
   onClearAll,
   onUpdateSession,
 }) => {
-  const totalSessions = sessions.length;
-  const totalSed = sessions.reduce((acc, s) => acc + s.sedDose, 0);
+  // Only explicit picks are stored; defaults are re-derived each render so they
+  // track sessions arriving from Firestore or being added/deleted.
+  const [fromOverride, setFromOverride] = useState<string | null>(null);
+  const [toOverride, setToOverride] = useState<string | null>(null);
+
+  const today = getLocalDateISO();
+  const dates = sessions.map((s) => s.date);
+  const defaultFrom = dates.reduce((min, d) => (d < min ? d : min), dates[0] ?? today);
+  // Sessions can be logged for upcoming forecast days, so never cut those off by default.
+  const defaultTo = dates.reduce((max, d) => (d > max ? d : max), today);
+
+  const from = fromOverride ?? defaultFrom;
+  const to = toOverride ?? defaultTo;
+  const fromChanged = fromOverride !== null && fromOverride !== defaultFrom;
+  const toChanged = toOverride !== null && toOverride !== defaultTo;
+
+  const pickBound = (value: string, fallback: string, set: (v: string | null) => void) =>
+    set(!value || value === fallback ? null : value);
+
+  const filtered = sessions.filter((s) => s.date >= from && s.date <= to);
+
+  const totalSessions = filtered.length;
+  const totalSed = filtered.reduce((acc, s) => acc + s.sedDose, 0);
   const avgUviHours =
     totalSessions > 0
-      ? sessions.reduce((acc, s) => acc + s.uviIntegral, 0) / totalSessions
+      ? filtered.reduce((acc, s) => acc + s.uviIntegral, 0) / totalSessions
       : 0;
   // Anything above "no burn" counts; sessions predating burn tracking are
   // undefined and are excluded rather than assumed clean.
-  const burnCount = sessions.filter((s) => (s.burnLevel ?? 0) > 0).length;
+  const burnCount = filtered.filter((s) => (s.burnLevel ?? 0) > 0).length;
   const worstBurn = toBurnLevel(
-    sessions.reduce<number>((acc, s) => Math.max(acc, s.burnLevel ?? 0), 0),
+    filtered.reduce<number>((acc, s) => Math.max(acc, s.burnLevel ?? 0), 0),
   );
+
+  const dateInputClass = (changed: boolean) =>
+    `date-input-tinted block min-w-0 appearance-none rounded-lg border px-2.5 py-1 text-xs font-mono outline-none cursor-pointer transition-colors ${
+      changed
+        ? 'text-amber-700 dark:text-amber-300 border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30'
+        : 'text-slate-400 dark:text-slate-500 border-slate-200/60 dark:border-slate-800/70 bg-transparent'
+    }`;
 
   return (
     <div className="space-y-6">
@@ -293,7 +322,7 @@ export const SessionLog: React.FC<SessionLogProps> = ({
               {burnCount}
               {burnCount > 0 && (
                 <span className="text-xs font-normal text-slate-400">
-                  {' '}· worst {getBurnLevelMeta(worstBurn)?.label}
+                  {' '}  Worst: {getBurnLevelMeta(worstBurn)?.label}
                 </span>
               )}
             </div>
@@ -301,17 +330,75 @@ export const SessionLog: React.FC<SessionLogProps> = ({
         </div>
       </div>
 
+      {/* Date range filter: scopes the stats above and the list below */}
+      {sessions.length > 0 && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <label htmlFor="log-range-from" className={`w-9 sm:w-auto font-medium ${fromChanged ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400 dark:text-slate-500'}`}>
+              From
+            </label>
+            <input
+              id="log-range-from"
+              type="date"
+              value={from}
+              max={to}
+              onChange={(e) => pickBound(e.target.value, defaultFrom, setFromOverride)}
+              className={dateInputClass(fromChanged)}
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <label htmlFor="log-range-to" className={`w-9 sm:w-auto font-medium ${toChanged ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400 dark:text-slate-500'}`}>
+              To
+            </label>
+            <input
+              id="log-range-to"
+              type="date"
+              value={to}
+              min={from}
+              // Without a max, Chrome widens the year field for 6-digit years.
+              max="9999-12-31"
+              onChange={(e) => pickBound(e.target.value, defaultTo, setToOverride)}
+              className={dateInputClass(toChanged)}
+            />
+          </div>
+          {(fromChanged || toChanged) && (
+            <button
+              type="button"
+              onClick={() => {
+                setFromOverride(null);
+                setToOverride(null);
+              }}
+              className="self-start sm:self-auto text-xs font-medium text-amber-600 hover:text-amber-700 dark:text-amber-400 hover:underline bg-transparent border-0 cursor-pointer"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Log Header and actions */}
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">Historical Exposures</h3>
+        <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">Exposures</h3>
         {sessions.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearAll}
-            className="text-xs text-rose-500 hover:text-rose-600 font-medium hover:underline bg-transparent border-0 cursor-pointer"
-          >
-            Clear Entire Log
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadSessionsCsv(filtered)}
+              disabled={filtered.length === 0}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed border-0 cursor-pointer transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export CSV
+            </button>
+            <button
+              type="button"
+              onClick={onClearAll}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 border-0 cursor-pointer transition-colors"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Clear Log
+            </button>
+          </div>
         )}
       </div>
 
@@ -323,9 +410,16 @@ export const SessionLog: React.FC<SessionLogProps> = ({
             No tanning sessions logged yet. Check your current locations, calculate your exposure dosage, and log.
           </p>
         </div>
+      ) : filtered.length === 0 ? (
+        <div className="border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center bg-slate-50/20 dark:bg-slate-950/20">
+          <Calendar className="w-8 h-8 text-slate-300 dark:text-slate-700 mx-auto stroke-[1.5]" />
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-2.5">
+            No sessions between {from} and {to}.
+          </p>
+        </div>
       ) : (
         <div className="space-y-3.5">
-          {sessions.map((sess) => (
+          {filtered.map((sess) => (
             <SessionCard
               key={sess.id}
               sess={sess}
