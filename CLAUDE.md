@@ -43,7 +43,3 @@ Both `firebase.ts` and `AuthContext.tsx` degrade gracefully to a device-local, s
 ### Burn level
 
 [src/utils/burnLevel.ts](src/utils/burnLevel.ts) defines the 0–4 burn severity scale (`BurnLevel` type in `types.ts`) and its shared metadata (labels, badge/dot/accent Tailwind classes) — deliberately reusing the same emerald→amber→orange→rose→violet ramp as `getUviColor`. `BurnLevelSlider` ([src/components/BurnLevelSlider.tsx](src/components/BurnLevelSlider.tsx)) is the one slider UI used both when logging a new session (`App.tsx`) and when editing a historical one (`SessionLog.tsx`); `burnLevel` is optional on `TanningSession` since sessions logged before this field existed have none. Treat `0` as a real, meaningful value ("No burn") — code that checks for a burn level must check `!== undefined`, not truthiness.
-
-### Housekeeping
-
-`@google/genai`, `express`, and `dotenv` are `package.json` dependencies left over from this project's origin as a Google AI Studio scaffold ([metadata.json](metadata.json), commit "import from Google AI Studio") — none are imported anywhere under `src/`. The `clean` script's `rm -rf server.js` is a relic of the same scaffold; no `server.js` exists in this repo.

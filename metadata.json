@@ -1,6 +1,0 @@
-{
-  "name": "Sunwise UV Tanning Tracker",
-  "description": "Calculate precision UV exposure integrals and radiation doses based on location and time of day.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
