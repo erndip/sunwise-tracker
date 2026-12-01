@@ -282,7 +282,7 @@ export const UvChart: React.FC<UvChartProps> = ({
         </div>
         <div className="flex items-center space-x-4 text-xs mt-2 sm:mt-0">
           <div className="flex items-center space-x-1.5">
-            <span className="w-3 h-3 bg-gradient-to-t from-amber-500/10 to-amber-500/40 border border-amber-400 rounded-sm inline-block"></span>
+            <span className="w-3 h-3 bg-gradient-to-t from-amber-600/10 to-amber-600/40 border border-amber-400 rounded-sm inline-block"></span>
             <span className="text-slate-300">Exposure Window</span>
           </div>
           <div className="flex items-center space-x-1.5">
@@ -546,7 +546,7 @@ export const UvChart: React.FC<UvChartProps> = ({
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 0-2 Low
         </span>
         <span className="flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> 3-5 Moderate
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-600"></span> 3-5 Moderate
         </span>
         <span className="flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span> 6-7 High

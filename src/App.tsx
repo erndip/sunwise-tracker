@@ -311,7 +311,7 @@ export default function App() {
           {/* Logo & Headline (sign-in sits beside it on mobile) */}
           <div className="flex items-center justify-between gap-3 w-full sm:w-auto">
             <div className="flex items-center space-x-2.5 shrink-0">
-              <div className="p-2 bg-amber-500 rounded-xl text-white shadow-md shadow-amber-500/20">
+              <div className="p-2 bg-amber-600 rounded-xl text-white shadow-md shadow-amber-600/20">
                 <Sun className="w-5 h-5 fill-white shrink-0" />
               </div>
               <div>
@@ -334,7 +334,7 @@ export default function App() {
               onClick={() => setActiveTab('calculator')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
                 activeTab === 'calculator'
-                  ? 'bg-amber-500 text-white shadow'
+                  ? 'bg-amber-600 text-white shadow'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-amber-400'
               }`}
             >
@@ -344,7 +344,7 @@ export default function App() {
               onClick={() => setActiveTab('log')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center gap-1.5 ${
                 activeTab === 'log'
-                  ? 'bg-amber-500 text-white shadow'
+                  ? 'bg-amber-600 text-white shadow'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-amber-400'
               }`}
             >
@@ -359,7 +359,7 @@ export default function App() {
               onClick={() => setActiveTab('learn')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
                 activeTab === 'learn'
-                  ? 'bg-amber-500 text-white shadow'
+                  ? 'bg-amber-600 text-white shadow'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-amber-400'
               }`}
             >
@@ -401,12 +401,12 @@ export default function App() {
               <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
                   <div className="flex items-center space-x-2">
-                    <MapPin className="w-5 h-5 text-amber-500" />
+                    <MapPin className="w-5 h-5 text-amber-600" />
                     <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                       Environment Location & Date
                     </h3>
                   </div>
-                  {loading && <Loader2 className="w-4 h-4 text-amber-500 animate-spin" />}
+                  {loading && <Loader2 className="w-4 h-4 text-amber-600 animate-spin" />}
                 </div>
 
                 {/* Autocomplete Input Form */}
@@ -418,13 +418,13 @@ export default function App() {
                         placeholder="Search city (e.g. Barcelona, Ibiza)"
                         value={locationQuery}
                         onChange={(e) => setLocationQuery(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400"
+                        className="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-amber-600/10 focus:border-amber-600 outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={searchLoading}
-                      className="px-4 py-2 bg-slate-900 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-600 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-sm"
+                      className="px-4 py-2 bg-slate-900 dark:bg-amber-600 hover:bg-slate-800 dark:hover:bg-amber-600 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-sm"
                     >
                       {searchLoading ? 'Searching...' : 'Search'}
                     </button>
@@ -557,7 +557,7 @@ export default function App() {
                       type="time"
                       value={startTime}
                       onChange={(e) => setStartTime(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-amber-600/10 focus:border-amber-600 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -569,7 +569,7 @@ export default function App() {
                       type="time"
                       value={endTime}
                       onChange={(e) => setEndTime(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-amber-600/10 focus:border-amber-600 text-slate-800 dark:text-slate-100 outline-none cursor-pointer"
                     />
                   </div>
 
@@ -585,7 +585,7 @@ export default function App() {
                         <span className="leading-tight">End time must be later than start time.</span>
                       </div>
                     ) : (
-                      <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-800 dark:text-slate-100">
+                      <div className="bg-amber-600/5 border border-amber-600/20 rounded-xl px-3 py-2 text-sm font-mono font-bold text-slate-800 dark:text-slate-100">
                         {Math.floor(endHourNum - startHourNum)}h {Math.round(((endHourNum - startHourNum) % 1) * 60)}m
                       </div>
                     )}
@@ -599,7 +599,7 @@ export default function App() {
                 {/* Section title & badge */}
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4">
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-5 h-5 text-amber-500" />
+                    <Sparkles className="w-5 h-5 text-amber-600" />
                     <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                       Dose Integral Calculations
                     </h3>
@@ -617,7 +617,7 @@ export default function App() {
                     <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                       UV Exposure Area Integral
                     </div>
-                    <div className="text-4xl md:text-5xl font-black text-amber-500 font-mono tracking-tight my-2">
+                    <div className="text-4xl md:text-5xl font-black text-amber-600 font-mono tracking-tight my-2">
                       {uviHoursIntegral.toFixed(3)}
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400">
@@ -698,7 +698,7 @@ export default function App() {
                 {/* Section title & the window this will record */}
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-3">
                   <div className="flex items-center space-x-2">
-                    <ClipboardList className="w-5 h-5 text-amber-500" />
+                    <ClipboardList className="w-5 h-5 text-amber-600" />
                     <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                       Log This Session
                     </h3>
@@ -724,7 +724,7 @@ export default function App() {
                       onChange={(e) => setSessionNotes(e.target.value)}
                       placeholder="Enter notes (e.g., Applied SPF 30 sunscreen, outdoor lounge chair, intermittent cloud cover...)"
                       rows={3}
-                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 outline-none text-slate-800 dark:text-slate-100 placeholder:text-slate-400 resize-y"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-amber-600/10 focus:border-amber-600 outline-none text-slate-800 dark:text-slate-100 placeholder:text-slate-400 resize-y"
                     />
                   </div>
 
@@ -758,7 +758,7 @@ export default function App() {
                         type="button"
                         onClick={handleSaveSession}
                         disabled={startHourNum >= endHourNum}
-                        className="w-full shrink-0 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold p-3 px-5 rounded-xl cursor-pointer shadow-md shadow-amber-500/10 flex items-center justify-center gap-2 transition-all outline-none"
+                        className="w-full shrink-0 bg-amber-600 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold p-3 px-5 rounded-xl cursor-pointer shadow-md shadow-amber-600/10 flex items-center justify-center gap-2 transition-all outline-none"
                       >
                         <PlusCircle className="w-4 h-4 shrink-0" />
                         <span>Log Session</span>

@@ -70,7 +70,7 @@ export const AuthButton: React.FC = () => {
       type="button"
       onClick={handleSignIn}
       disabled={busy}
-      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-amber-500 text-white hover:bg-slate-800 dark:hover:bg-amber-600 disabled:opacity-50 transition-colors cursor-pointer shadow-sm shrink-0"
+      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-amber-600 text-white hover:bg-slate-800 dark:hover:bg-amber-600 disabled:opacity-50 transition-colors cursor-pointer shadow-sm shrink-0"
     >
       {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <LogIn className="w-3.5 h-3.5" />}
       <span>Sign in</span>

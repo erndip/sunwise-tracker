@@ -129,7 +129,7 @@ const SessionCard: React.FC<SessionCardProps> = ({ sess, onDelete, onUpdateSessi
                 </button>
                 <button
                   onClick={handleSave}
-                  className="p-1 bg-amber-500 hover:bg-amber-600 text-white rounded-md cursor-pointer transition-colors inline-flex items-center justify-center"
+                  className="p-1 bg-amber-600 hover:bg-amber-600 text-white rounded-md cursor-pointer transition-colors inline-flex items-center justify-center"
                   title="Save Changes"
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -156,7 +156,7 @@ const SessionCard: React.FC<SessionCardProps> = ({ sess, onDelete, onUpdateSessi
                   onChange={(e) => setNoteValue(e.target.value)}
                   placeholder="Provide comments (e.g., SPF 15 sunscreen applied, flipped every 15 minutes, sunny morning, slight breeze...)"
                   rows={3}
-                  className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-amber-500/10 focus:border-amber-500 outline-none text-slate-800 dark:text-slate-100 resize-y"
+                  className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-amber-600/10 focus:border-amber-600 outline-none text-slate-800 dark:text-slate-100 resize-y"
                 />
               </div>
             </div>
@@ -203,7 +203,7 @@ const SessionCard: React.FC<SessionCardProps> = ({ sess, onDelete, onUpdateSessi
 
             <button
               onClick={handleStartEditing}
-              className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 text-slate-600 hover:text-amber-500 dark:text-slate-400 dark:hover:text-amber-400 text-[11px] font-medium rounded-lg border border-slate-200/60 dark:border-slate-800 hover:border-amber-200 dark:hover:border-amber-850 bg-white/60 dark:bg-slate-900/60 transition-all cursor-pointer shadow-xs"
+              className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 text-slate-600 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 text-[11px] font-medium rounded-lg border border-slate-200/60 dark:border-slate-800 hover:border-amber-200 dark:hover:border-amber-850 bg-white/60 dark:bg-slate-900/60 transition-all cursor-pointer shadow-xs"
               title="Edit burn level and notes"
             >
               <Pencil className="w-3 h-3" />
@@ -276,7 +276,7 @@ export const SessionLog: React.FC<SessionLogProps> = ({
       {/* Statistics Overview Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 border border-slate-200/80 dark:border-slate-800 p-4 rounded-2xl flex items-center space-x-3.5 shadow-sm">
-          <div className="p-2.5 bg-amber-500/10 text-amber-500 rounded-xl">
+          <div className="p-2.5 bg-amber-600/10 text-amber-600 rounded-xl">
             <Zap className="w-5 h-5" />
           </div>
           <div>
