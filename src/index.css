@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Paint the page canvas itself, not just the app's root <div>. iOS Safari fills
+   the safe areas (Dynamic Island / URL bar) and the overscroll "rubber-band"
+   areas with the html/body background, so without this they show as white in
+   dark mode. Colors match the root <div> in App.tsx (slate-50 / slate-950). */
+html {
+  color-scheme: light dark;
+  background-color: var(--color-slate-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    background-color: var(--color-slate-950);
+  }
+}
+
 /* Chromium draws the date picker icon as a fixed black image; mask it so it
    takes the input's text color instead. */
 .date-input-tinted::-webkit-calendar-picker-indicator {
